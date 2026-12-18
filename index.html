@@ -233,11 +233,10 @@ function render(){
   ${cats.length?`<div class="sec">Dove vanno i soldi<span>${cats.length} categorie</span></div><div class="cats">${cats.map(([c,v])=>`<div class="cat">${icon("out",c)}<b>${eur(v)}</b><span>${esc(c)} · ${Math.round(v/o*100)}%</span><div class="track"><i style="width:${(v/o*100).toFixed(1)}%;background:${catColor("out",c)}"></i></div></div>`).join("")}</div>`:""}
   <div class="sec">Movimenti<span>${rows.length?rows.length+" voci":""}</span></div>
   ${rows.length?`<div class="card">${rows.map(rowHtml).join("")}</div>`:
-   `<div class="card empty">${EMPTY}<br>Nessun movimento a ${mn.toLowerCase()}.<br>Tocca il tasto azzurro + per aggiungere un'entrata o una spesa.${Object.keys(items).length?"":`<br><button id="sample">Carica dati di esempio</button>`}</div>`}
+   `<div class="card empty">${EMPTY}<br>Nessun movimento a ${mn.toLowerCase()}.<br>Tocca il tasto azzurro + per aggiungere un'entrata o una spesa.</div>`}
   ${syncLine}</div>`;
   $("prev").onclick=()=>{st.month=addM(m,-1);render()};
   $("next").onclick=()=>{st.month=addM(m,1);render()};
-  $("sample")&&($("sample").onclick=loadSample);
  }else if(st.tab==="ric"){
   const recs=Object.entries(items).filter(([,x])=>x.type==="rec").map(([id,x])=>({id,...x}));
   const active=recs.filter(r=>!r.end||r.end>=todayStr.slice(0,7));
@@ -318,24 +317,6 @@ $("main").onclick=e=>{
  if(x.type==="rec"&&t.dataset.edit)d.fromMonth=st.month;
  openSheet(d);
 };
-
-function loadSample(){
- const m=st.month,p=addM(m,-1);
- const s=[
-  {type:"rec",kind:"in",amount:1850,name:"Stipendio",cat:"Stipendio",day:27,start:p},
-  {type:"rec",kind:"out",amount:650,name:"Affitto",cat:"Casa",day:1,start:p},
-  {type:"rec",kind:"out",amount:12.99,name:"Netflix",cat:"Abbonamenti",day:5,start:p},
-  {type:"rec",kind:"out",amount:39,name:"Palestra",cat:"Salute",day:10,start:p},
-  {type:"tx",kind:"out",amount:84.6,name:"Supermercato",cat:"Spesa",date:`${m}-03`},
-  {type:"tx",kind:"out",amount:58.2,name:"Bolletta luce",cat:"Bollette",date:`${m}-08`},
-  {type:"tx",kind:"out",amount:45,name:"Cena fuori",cat:"Svago",date:`${m}-12`},
-  {type:"tx",kind:"out",amount:60,name:"Benzina",cat:"Trasporti",date:`${m}-14`},
-  {type:"tx",kind:"in",amount:120,name:"Lavoretto",cat:"Extra",date:`${m}-15`},
-  {type:"tx",kind:"out",amount:92.3,name:"Supermercato",cat:"Spesa",date:`${p}-06`},
-  {type:"tx",kind:"out",amount:70,name:"Regalo",cat:"Altro",date:`${p}-20`}];
- s.forEach(x=>put(uidGen(),{...x,created:new Date().toISOString(),...(x.type==="rec"?{end:null,skips:[]}:{})}));
- toast("Dati di esempio caricati");
-}
 
 window.claude?.hot?.snapshot?.(()=>({st}));
 const start=(h)=>{if(h?.st)st={...st,...h.st};loadLocal();render();connect();setTimeout(()=>$("splash").classList.add("gone"),h?.st?0:50)};
