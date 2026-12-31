@@ -137,6 +137,7 @@ input:checked+.sw{background:var(--cob)}input:checked+.sw::after{transform:trans
 .toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-90px);background:#0a3d66;color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;font-weight:600;transition:transform .3s;z-index:20;white-space:nowrap;box-shadow:0 8px 24px #0004}
 .toast.show{transform:translate(-50%,0)}
 .sync{font-size:12px;color:var(--sub);text-align:center;margin-top:20px}
+.bk{color:var(--cob);font-weight:600;font-size:12px;min-height:32px;text-decoration:underline}
 .splash{position:absolute;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(160deg,var(--cob),var(--cob2));color:#fff;font:700 30px Sora,sans-serif;letter-spacing:-.03em;transition:opacity .5s .9s,visibility 0s 1.4s}
 .splash svg{width:96px;height:96px;filter:drop-shadow(0 10px 24px #0006);animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
 .splash.gone{opacity:0;visibility:hidden}
@@ -229,7 +230,7 @@ const EMPTY=`<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="14" width="48" 
 function render(){
  document.querySelectorAll("nav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===st.tab));
  const m=st.month,main=$("main");
- const syncLine=`<p class="sync">${mode==="db"?"Dati salvati sul tuo account Claude":"Dati salvati su questo dispositivo"}</p>`;
+ const syncLine=`<p class="sync">${mode==="db"?"Dati salvati sul tuo account Claude":"Dati salvati su questo dispositivo"} · <button class="bk" data-backup="1">Backup e ripristino</button></p>`;
  const mbar=(l,a,b)=>`<div class="mbar"><button id="prev" aria-label="${a}">‹</button><span class="mname">${l}</span><button id="next" aria-label="${b}">›</button></div>`;
  if(st.tab==="mese"){
   const rows=monthRows(m),{i,o}=totals(rows);
@@ -313,6 +314,26 @@ function openSheet(d){
  $("ov").classList.add("show");sh.classList.add("show");
  if(!editing)setTimeout(()=>$("f-amt")?.focus(),320);
 }
+function openBackup(){
+ draft={backup:1};const sh=$("sheet");
+ const data=JSON.stringify({app:"budget",v:1,saved:new Date().toISOString(),items});
+ const n=Object.keys(items).length;
+ sh.innerHTML=`<div class="sh"><button id="cancel">Chiudi</button><b>Backup</b><span style="width:52px"></span></div>
+ <p class="note" style="margin-top:0">Il backup è un testo con tutti i tuoi ${n} movimenti. Salvalo nelle Note o mandalo a te stesso: potrai incollarlo qui per recuperare i dati, anche su un altro telefono.</p>
+ <div class="act">${navigator.share?`<button id="bk-share" class="pri" style="background:var(--cob);color:#fff">Condividi backup</button>`:""}<button id="bk-copy">Copia backup</button></div>
+ <div class="lab">Ripristina da un backup</div>
+ <div class="card" style="padding:12px"><textarea id="bk-in" rows="4" placeholder="Incolla qui il testo del backup" style="width:100%;border:0;background:none;color:var(--ink);font:14px Inter,sans-serif;resize:vertical"></textarea></div>
+ <div class="act"><button id="bk-imp">Ripristina</button></div>
+ <p class="note">Il ripristino aggiunge i movimenti del backup a quelli che hai già, senza duplicarli.</p>`;
+ $("cancel").onclick=closeSheet;
+ $("bk-copy").onclick=async()=>{try{await navigator.clipboard.writeText(data);toast("Backup copiato")}catch(e){$("bk-in").value=data;$("bk-in").select();toast("Seleziona e copia il testo")}};
+ $("bk-share")&&($("bk-share").onclick=async()=>{try{await navigator.share({title:"Backup Budget",text:data})}catch(e){}});
+ $("bk-imp").onclick=()=>{let o;try{o=JSON.parse($("bk-in").value.trim())}catch(e){toast("Testo del backup non valido");return}
+  const src=o&&o.items&&typeof o.items==="object"?o.items:null;if(!src){toast("Testo del backup non valido");return}
+  let k=0;for(const[id,x]of Object.entries(src)){if(x&&(x.type==="tx"||x.type==="rec")&&typeof x.amount==="number"&&CATS[x.kind]){put(id,x);k++}}
+  closeSheet();toast(k?`Ripristinati ${k} movimenti`:"Nessun movimento trovato")};
+ $("ov").classList.add("show");sh.classList.add("show");
+}
 function closeSheet(){draft=null;$("ov").classList.remove("show");$("sheet").classList.remove("show")}
 
 function newDraft(){const date=st.month===todayStr.slice(0,7)?todayStr:`${st.month}-01`;
@@ -323,6 +344,7 @@ $("ov").onclick=closeSheet;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&draft)closeSheet()});
 $("nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b){st.tab=b.dataset.tab;render();$("main").scrollTop=0}};
 $("main").onclick=e=>{
+ if(e.target.closest("[data-backup]")){openBackup();return}
  const t=e.target.closest("[data-edit],[data-rec],[data-m]");if(!t)return;
  if(t.dataset.m){st.month=t.dataset.m;st.tab="mese";render();return}
  const id=t.dataset.edit||t.dataset.rec,x=items[id];if(!x)return;
