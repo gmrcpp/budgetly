@@ -165,10 +165,10 @@ input:checked+.sw{background:var(--cob)}input:checked+.sw::after{transform:trans
 <script>
 {
 const CATS={
- out:[["Casa","#ff8a3d"],["Spesa","#12b886"],["Bollette","#7c5cff"],["Trasporti","#3b6cf6"],["Abbonamenti","#e64bc4"],["Shopping","#f5b700"],["Ristoranti","#ff5a5f"],["Vacanze","#0ec5e8"],["Salute","#c2410c"],["Altro","#8a90b3"]],
+ out:[["Casa","#ff8a3d"],["Spesa","#12b886"],["Bollette","#7c5cff"],["Trasporti","#3b6cf6"],["Abbonamenti","#e64bc4"],["Shopping","#f5b700"],["Ristoranti","#ff5a5f"],["Vacanze","#0ec5e8"],["Regali","#65a30d"],["Salute","#c2410c"],["Altro","#8a90b3"]],
  in:[["Stipendio","#0fae6e"],["Extra","#6366f1"],["Rimborsi","#f5a623"],["Altro","#8a90b3"]]};
 const LOGO='<span class="logo" aria-hidden="true"></span>';
-const ICO={Casa:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",Spesa:"M5 7h14l-1.5 9h-11zM9 7a3 3 0 0 1 6 0M8 20h.01M16 20h.01",Bollette:"M13 3L5 14h6l-1 7 8-11h-6z",Trasporti:"M5 16V9l2-4h10l2 4v7zM5 12h14M7.5 19v-3M16.5 19v-3",Abbonamenti:"M4 6h16v11H4zM9 21h6M12 17v4",Vacanze:"M5 8h14v12H5zM9 8V5h6v3M5 13h14M8 20v1M16 20v1",Shopping:"M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8",Ristoranti:"M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1-3.5 3.5-3.5 7v3H17",Salute:"M12 5v14M5 12h14",Altro:"M6 12h.01M12 12h.01M18 12h.01",Stipendio:"M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",Extra:"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z",Rimborsi:"M9 14l-4-4 4-4M5 10h10a4 4 0 0 1 0 8h-3"};
+const ICO={Casa:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",Spesa:"M5 7h14l-1.5 9h-11zM9 7a3 3 0 0 1 6 0M8 20h.01M16 20h.01",Bollette:"M13 3L5 14h6l-1 7 8-11h-6z",Trasporti:"M5 16V9l2-4h10l2 4v7zM5 12h14M7.5 19v-3M16.5 19v-3",Abbonamenti:"M4 6h16v11H4zM9 21h6M12 17v4",Regali:"M4 10h16v4H4zM6 14h12v7H6zM12 10v11M12 10c-1.5-4-6-4-5-1.5.6 1.4 3 1.5 5 1.5zM12 10c1.5-4 6-4 5-1.5-.6 1.4-3 1.5-5 1.5z",Vacanze:"M5 8h14v12H5zM9 8V5h6v3M5 13h14M8 20v1M16 20v1",Shopping:"M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8",Ristoranti:"M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1-3.5 3.5-3.5 7v3H17",Salute:"M12 5v14M5 12h14",Altro:"M6 12h.01M12 12h.01M18 12h.01",Stipendio:"M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",Extra:"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z",Rimborsi:"M9 14l-4-4 4-4M5 10h10a4 4 0 0 1 0 8h-3"};
 const icon=(k,c)=>`<span class="dot" style="background:${catColor(k,c)}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICO[c]||ICO.Altro}"/></svg></span>`;
 const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 const $=id=>document.getElementById(id);
@@ -286,7 +286,7 @@ function openSheet(d){
  <div class="seg"><button data-k="out" class="${d.kind==="out"?"on":""}">Uscita</button><button data-k="in" class="${d.kind==="in"?"on":""}">Entrata</button></div>
  <div class="amtin"><input id="f-amt" inputmode="decimal" placeholder="0,00" value="${d.amount?String(d.amount).replace(".",","):""}" aria-label="Importo"><span>€</span></div>
  <div class="card">
-  <div class="fld"><label for="f-name">Descrizione</label><input id="f-name" placeholder="es. Affitto" value="${esc(d.name)}" maxlength="60"></div>
+  <div class="fld"><label for="f-name">Descrizione</label><input id="f-name" placeholder="es. Compleanno" value="${esc(d.name)}" maxlength="60"></div>
   ${isRec?`<div class="fld"><label for="f-day">Giorno del mese</label><input id="f-day" type="number" min="1" max="31" value="${d.day}"></div>`
    :`<div class="fld"><label for="f-date">Data</label><input id="f-date" type="date" value="${d.date}"></div>`}
   ${editing?"":`<label class="fld" for="f-rec"><span>Ripeti ogni mese</span><input id="f-rec" type="checkbox" ${isRec?"checked":""}><span class="sw"></span></label>`}
