@@ -72,6 +72,8 @@ h1{font-size:32px;line-height:1.05;margin:22px 0 2px;font-weight:700;letter-spac
 .it .t{flex:1}
 .it .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .t span{font-size:13px;color:var(--sub)}
+.yc .track{margin-top:7px}
+.yc .amt{align-self:flex-start;margin-top:2px}
 .amt{font:700 15px Sora,sans-serif;white-space:nowrap}
 .in{color:var(--mint)}.out{color:var(--ink)}
 .rep{display:inline-flex;vertical-align:1px;font:600 11px Inter,sans-serif;color:var(--cob);background:light-dark(#e3f3ff,#1e9bff40);border-radius:7px;padding:2px 7px;margin-left:6px}
@@ -260,10 +262,16 @@ function render(){
   const data=MESI.map((n,k)=>{const t=totals(monthRows(`${y}-${pad(k+1)}`));return{n,...t}});
   const max=Math.max(1,...data.map(d=>Math.max(d.i,d.o)));
   const T=data.reduce((a,d)=>({i:a.i+d.i,o:a.o+d.o}),{i:0,o:0});
+  const yc={};MESI.forEach((n,k)=>monthRows(`${y}-${pad(k+1)}`).forEach(r=>{if(r.kind==="out")yc[r.cat]=(yc[r.cat]||0)+r.amount}));
+  const ycats=Object.entries(yc).sort((a,b)=>b[1]-a[1]);
+  const nMonths=y<+todayStr.slice(0,4)?12:y>+todayStr.slice(0,4)?12:+todayStr.slice(5,7);
   main.innerHTML=top("Anno "+y,"Risparmio dell'anno",T.i-T.o,T.i,T.o,mbar(String(y),"Anno precedente","Anno successivo"),ringHtml(T.i,T.o))+`<div class="wrap">
   <div class="sec">Mese per mese<span>tocca per aprire</span></div>
   <div class="card"><div class="yr">${data.map((d,k)=>{const mk=`${y}-${pad(k+1)}`;return`<button class="ym${mk===todayStr.slice(0,7)?" cur":""}" data-m="${mk}"><span>${d.n.slice(0,3)}</span><span class="pair"><i style="width:${d.i/max*100}%;background:var(--mint)"></i><i style="width:${d.o/max*100}%;background:var(--coral)"></i></span><b class="${d.i-d.o<0?"":"in"}">${d.i||d.o?eur(d.i-d.o):"—"}</b></button>`}).join("")}</div>
-  <div class="legend"><span style="--c:var(--mint)">Entrate</span><span style="--c:var(--coral)">Uscite</span><span>A destra il saldo</span></div></div>${syncLine}</div>`;
+  <div class="legend"><span style="--c:var(--mint)">Entrate</span><span style="--c:var(--coral)">Uscite</span><span>A destra il saldo</span></div></div>
+  <div class="sec">Spese per categoria<span>${ycats.length?ycats.length+" categorie":""}</span></div>
+  ${ycats.length?`<div class="card">${ycats.map(([c,v])=>`<div class="it yc">${icon("out",c)}<span class="t"><b>${esc(c)}</b><span>${Math.round(v/T.o*100)}% · circa ${eur(v/nMonths)} al mese</span><div class="track"><i style="width:${(v/ycats[0][1]*100).toFixed(1)}%;background:${catColor("out",c)}"></i></div></span><span class="amt">${eur(v)}</span></div>`).join("")}</div>`:`<div class="card empty">Nessuna spesa nel ${y}.</div>`}
+  ${syncLine}</div>`;
   $("prev").onclick=()=>{st.month=`${y-1}-${st.month.slice(5)}`;render()};
   $("next").onclick=()=>{st.month=`${y+1}-${st.month.slice(5)}`;render()};
  }
