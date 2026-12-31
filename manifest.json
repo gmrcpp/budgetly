@@ -1,6 +1,6 @@
 {
-  "name": "Budgetly",
-  "short_name": "Budgetly",
+  "name": "Budget",
+  "short_name": "Budget",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
