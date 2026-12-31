@@ -30,6 +30,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .num,h1,.big,.amtin input{font-family:Sora,Inter,sans-serif}
 .app{position:relative;width:100%;max-width:430px;height:100dvh;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
 @media(min-width:600px) and (min-height:700px){.app{height:min(880px,calc(100dvh - 40px));border-radius:50px;border:11px solid #0b0d1c;box-shadow:0 40px 90px #0a6fd055}}
+@media(max-width:599px),(max-height:699px){html,body{background:light-dark(#fff,#0f2235)}.app{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;max-width:none}}
+nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:80px;background:inherit}
 main{flex:1;overflow-y:auto;padding:0 0 120px}
 .top{position:relative;background:radial-gradient(circle at 110% -10%,#7fd0ff 0 28%,transparent 29%),radial-gradient(circle at -20% 120%,#4ab8ff 0 30%,transparent 31%),linear-gradient(160deg,var(--cob),var(--cob2));color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 20px 26px;border-radius:0 0 34px 34px;overflow:hidden}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px/1 Sora,Inter,sans-serif;letter-spacing:-.02em}
