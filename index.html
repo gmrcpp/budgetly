@@ -286,7 +286,7 @@ function openSheet(d){
  <div class="seg"><button data-k="out" class="${d.kind==="out"?"on":""}">Uscita</button><button data-k="in" class="${d.kind==="in"?"on":""}">Entrata</button></div>
  <div class="amtin"><input id="f-amt" inputmode="decimal" placeholder="0,00" value="${d.amount?String(d.amount).replace(".",","):""}" aria-label="Importo"><span>€</span></div>
  <div class="card">
-  <div class="fld"><label for="f-name">Descrizione</label><input id="f-name" placeholder="es. Compleanno" value="${esc(d.name)}" maxlength="60"></div>
+  <div class="fld"><label for="f-name">Descrizione</label><input id="f-name" value="${esc(d.name)}" maxlength="60"></div>
   ${isRec?`<div class="fld"><label for="f-day">Giorno del mese</label><input id="f-day" type="number" min="1" max="31" value="${d.day}"></div>`
    :`<div class="fld"><label for="f-date">Data</label><input id="f-date" type="date" value="${d.date}"></div>`}
   ${editing?"":`<label class="fld" for="f-rec"><span>Ripeti ogni mese</span><input id="f-rec" type="checkbox" ${isRec?"checked":""}><span class="sw"></span></label>`}
